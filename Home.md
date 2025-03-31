@@ -4,7 +4,7 @@ ssh -X scylla
 
 Make sure your conda environment are located in /work/users/
 This required installing parsac in a new prefix 
-conda env create -f environment.yaml --prefix /work/rito/.conda/envs/
+```conda env create -f environment.yaml --prefix /work/rito/.conda/envs/```
 
 * Download and install parsac, GOTM and FABM 
 ```bash
