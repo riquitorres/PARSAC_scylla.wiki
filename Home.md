@@ -6,6 +6,12 @@ Make sure your conda environment are located in /work/users/
 This required installing parsac in a new prefix 
 ```conda env create -f environment.yaml --prefix /work/rito/.conda/envs/```
 
+* Load appropriate modules for using gnu compiler with GOTM
+```
+module purge
+module load igi/2024.1 netcdf/4.9.2-igi-2024.1
+```
+
 * Download and install parsac, GOTM and FABM 
 ```bash
 cd ~/Code/
@@ -32,6 +38,8 @@ git co lake_erie
 ```
 Compile GOTM-ERSEM
 To use GNU fortran best to install gcc and netcdf in the conda environment otherwise use old modules in Scylla (new ones don't have netcdf gnu)
+CORRECTION - using igi toolchain and netcdf works for compiling GOTM
+
 ```
 conda install netcdf-fortran
 conda install gfortran
@@ -39,14 +47,15 @@ conda install gfortran
 
 ```bash
 cd ~/Code/build
-export CSS=/scyllapfs/hpe/fthomas/css
-module use /scyllapfs/hpe/fthomas/css/modules/modulefiles/
-module load netcdf-hdf5parallel/gnu/impi-ofi/4.9.0
 cmake  ../gotm -DFABM_BASE=../FABM    -DFABM_ERSEM_BASE=~/Code/ERSEM/  -DCMAKE_INSTALL_PREFIX=~/Code/local/
 
-#cmake  ../gotm -DFABM_BASE=../FABM    -DFABM_ERSEM_BASE=~/Code/ERSEM/  -DCMAKE_INSTALL_PREFIX=~/Code/local/  -DFABM_EMBED_VERSION=True -DFABM_INSTITUTES="ersem;bb" -DCMAKE_BUILD_TYPE=debug -DNetCDF_INCLUDE_DIRS=/scyllapfs/sw/libs/netcdf-hdf5parallel/4.9.2/oneapi-2024.1/include/
-# still misses -lm 
 ```
 To finish install mpi4py in parsac conda environment
+Make sure you are not using a cached mpi4py
+
+```bash
+pip cache purge
+pip install mpi4py
+```
 
 
