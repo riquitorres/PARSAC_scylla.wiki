@@ -59,7 +59,7 @@ pip install mpi4py
 ```
 Alternatively (tested December 2026), you can make sure mpi4py is rebuild against Scylla's own MPI as set by module load. Remove mpich and mpi4py if those were already in your parsac conda environment
 
-``bash 
+```bash 
 conda list | grep -iE "mpich|mpi4py|^mpi |ucx|libfabric"     # see what conda installed
 conda remove --force mpi4py mpich
 MPICC=$(which mpicc) pip install --no-binary=mpi4py --no-cache-dir mpi4py
